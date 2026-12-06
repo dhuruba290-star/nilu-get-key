@@ -1,0 +1,9 @@
+{
+  "name": "nilu-mods-key-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "netlify dev", "build": "echo Static site ready" },
+  "dependencies": { "@netlify/blobs": "^8.2.0" },
+  "devDependencies": { "netlify-cli": "^23.0.0" }
+}
