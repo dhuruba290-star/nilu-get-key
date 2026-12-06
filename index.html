@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b18"><title>NILU MODS — Free Key</title>
+<style>
+:root{color-scheme:dark;font-family:Arial,sans-serif}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 20% 10%,#12334b,#050b18 55%);color:#eafaff;padding:20px}
+main{width:min(440px,100%);padding:30px;border:1px solid #1e5268;border-radius:22px;background:#081522eF;box-shadow:0 20px 70px #0008;text-align:center}
+.logo{font-size:13px;letter-spacing:5px;color:#43dfff;font-weight:bold}h1{font-size:30px;margin:14px 0 8px}p{color:#9bb7c5;line-height:1.5}
+button{width:100%;border:0;border-radius:12px;padding:15px;background:#11c7e9;color:#00131b;font-size:16px;font-weight:bold;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.55;cursor:wait}.key{margin-top:18px;padding:15px;border:1px dashed #2d839a;border-radius:12px;overflow-wrap:anywhere;color:#63e8ff;min-height:50px}
+small{display:block;color:#8ca6b4;margin-top:13px}.admin{display:inline-block;margin-top:22px;color:#76dff3;font-size:13px}
+#status{min-height:22px;font-size:13px;color:#a9d8e5}
+</style></head>
+<body><main>
+<div class="logo">NILU MODS</div><h1>FREE KEY SERVER</h1>
+<p>Generate your access key. Each key is valid for 24 hours.</p>
+<button id="get">GET FREE KEY</button>
+<div class="key" id="key">Your key will appear here</div>
+<button id="copy" hidden>COPY KEY</button>
+<div id="status" role="status"></div>
+<small>Use the key only with an app you own or are authorized to access.</small>
+<a class="admin" href="/admin.html">Admin panel</a>
+</main>
+<script>
+const get=document.querySelector('#get'), keyBox=document.querySelector('#key'), copy=document.querySelector('#copy'), status=document.querySelector('#status');
+get.onclick=async()=>{get.disabled=true;status.textContent='Generating...';try{const r=await fetch('/.netlify/functions/get-key');const d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Could not generate key');keyBox.textContent=d.key;copy.hidden=false;status.textContent='Expires: '+new Date(d.expiresAt).toLocaleString();}catch(e){status.textContent=e.message;}finally{get.disabled=false;}};
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(keyBox.textContent);status.textContent='Key copied!';}catch{status.textContent='Copy not available on this browser.';}};
+</script></body></html>
